@@ -1,0 +1,10 @@
+node_modules/
+.output/
+.wxt/
+public/wasm/
+public/models/
+public/fonts/
+stickers/
+*.zip
+tests/fixtures/
+test-results/

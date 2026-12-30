@@ -1,0 +1,53 @@
+{
+  "name": "cloak",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "share": "node scripts/share.mjs",
+    "assets": "node scripts/fetch-assets.mjs",
+    "pack:stickers": "node scripts/pack-stickers.mjs",
+    "postinstall": "wxt prepare",
+    "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json --threshold error",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run tests/unit",
+    "build:e2e": "wxt build --mode e2e",
+    "test:e2e": "pnpm build:e2e && playwright test",
+    "test:pictures": "playwright test --config playwright.pictures.config.ts",
+    "test:perf": "pnpm build:e2e && playwright test --config playwright.perf.config.ts",
+    "fixtures": "node scripts/make-fixtures.mjs && node scripts/make-head.mjs",
+    "test:smoke": "pnpm build:e2e && playwright test --config playwright.smoke.config.ts",
+    "test:clean": "pnpm zip && playwright test --config playwright.clean.config.ts"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-audio": "1.5.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@pixiv/three-vrm": "^3.7.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/noto-color-emoji": "^5.3.4",
+    "@playwright/test": "^1.66.1",
+    "@types/chrome": "^0.3.10",
+    "@types/dom-mediacapture-transform": "^0.1.12",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@wxt-dev/module-svelte": "^2.0.5",
+    "eslint": "^10.17.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "8.4.4",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

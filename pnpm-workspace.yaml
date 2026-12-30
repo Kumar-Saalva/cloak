@@ -1,0 +1,4 @@
+# Newer versions of two build tools, without known vulnerabilities.
+overrides:
+  domutils@<4.1.0: ^4.1.0
+  minimatch@>=11.0.0 <11.0.25: ^11.0.25
